@@ -1,0 +1,735 @@
+/* =====================================
+   NEARBYCONNECT - MAIN STYLESHEET
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --danger: #dc2626;
+}
+
+/* The hidden attribute must always win over display rules */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* =====================================
+   GENERAL
+===================================== */
+
+h1, h2, h3 {
+    margin-bottom: 12px;
+}
+
+h3 {
+    margin-top: 18px;
+    font-size: 16px;
+}
+
+p {
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 8px 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 16px; /* 16px stops iOS from zooming on focus */
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* =====================================
+   BUTTONS
+   Colors come from variables so each
+   variant only changes a few values.
+===================================== */
+
+button {
+    --btn-bg: var(--primary);
+    --btn-hover: var(--primary-dark);
+    --btn-color: #ffffff;
+
+    background: var(--btn-bg);
+    color: var(--btn-color);
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    margin: 4px 6px 4px 0;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    background: var(--btn-hover);
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 2px;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    --btn-bg: #e2e8f0;
+    --btn-hover: #cbd5e1;
+    --btn-color: var(--text);
+}
+
+button.danger,
+#stopMyLocationBtn,
+#sharingStopBtn {
+    --btn-bg: var(--danger);
+    --btn-hover: #b91c1c;
+}
+
+#sharingToggleBtn {
+    --btn-bg: var(--success);
+    --btn-hover: #15803d;
+}
+
+.remove-friend-btn {
+    --btn-bg: #fee2e2;
+    --btn-hover: #fecaca;
+    --btn-color: #b91c1c;
+    padding: 9px 13px;
+    border-radius: 7px;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+header {
+    text-align: center;
+    padding: 28px 16px 6px;
+}
+
+header h1 {
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+header p {
+    margin: 0;
+}
+
+/* =====================================
+   AUTHENTICATION
+===================================== */
+
+#authSection {
+    max-width: 420px;
+    margin: 24px auto;
+    padding: 30px;
+    background: var(--surface);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+#authSection button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+}
+
+#authMessage {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* =====================================
+   APP LAYOUT + CARDS
+===================================== */
+
+#appSection {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 25px;
+}
+
+.connection-card,
+#profileSetup {
+    background: var(--surface);
+    padding: 24px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+.privacy-note {
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* =====================================
+   INVITE CODE
+===================================== */
+
+#inviteCode {
+    display: inline-block;
+    padding: 8px 16px;
+    margin-bottom: 14px;
+    background: #eff6ff;
+    border: 1px dashed #93c5fd;
+    border-radius: 8px;
+    color: var(--primary);
+    font-family: "Courier New", monospace;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    user-select: all;
+}
+
+#friendCode {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#connectionMessage,
+#sharingMessage,
+#mapStatus,
+#profileMessage {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* =====================================
+   NOTIFICATIONS
+===================================== */
+
+.notification-banner {
+    background: #dbeafe;
+    color: #1e3a8a;
+    border: 1px solid #bfdbfe;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =====================================
+   CONNECTION REQUESTS
+===================================== */
+
+#incomingRequests {
+    margin-top: 8px;
+    color: var(--muted);
+}
+
+.request-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 12px;
+    margin: 8px 0;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.request-item strong {
+    color: var(--text);
+}
+
+.request-item span {
+    flex: 1;
+    min-width: 120px;
+    color: var(--muted);
+}
+
+/* =====================================
+   CONNECTIONS LIST
+===================================== */
+
+.connections-header {
+    display: flex;
+    justify-content: flex-end;
+}
+
+#connectionsLastUpdated {
+    font-size: 13px;
+}
+
+#connectionsList {
+    margin-top: 8px;
+    color: var(--muted);
+}
+
+.connection-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    margin: 12px 0;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    flex-wrap: wrap;
+}
+
+.connection-avatar {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbeafe;
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 50%;
+}
+
+.connection-info {
+    flex: 1;
+    min-width: 140px;
+}
+
+.connection-info strong {
+    display: block;
+    font-size: 16px;
+    color: var(--text);
+}
+
+.status-text {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.connections-loading {
+    text-align: center;
+    padding: 20px;
+}
+
+/* =====================================
+   LOCATION SHARING
+===================================== */
+
+#locationSharingControls {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.sharing-info {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 10px 0;
+}
+
+.sharing-info p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.sharing-status-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.status-dot,
+.legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    min-width: 12px;
+    border-radius: 50%;
+    background: #9ca3af;
+}
+
+.status-dot.active {
+    background: var(--success);
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.2);
+}
+
+#sharingCountdown {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    margin-top: 8px;
+}
+
+/* =====================================
+   MAP
+===================================== */
+
+.map-search {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-top: 10px;
+}
+
+.map-search input {
+    margin: 0;
+    flex: 1;
+}
+
+.map-search button {
+    margin: 0;
+    padding: 12px 18px;
+    flex-shrink: 0;
+}
+
+.friends-map-panel {
+    margin: 16px 0;
+}
+
+.friends-map-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.map-stat {
+    text-align: center;
+    padding: 12px 6px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.map-stat-number {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--text);
+}
+
+.map-stat-label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+#liveMap {
+    width: 100%;
+    height: 450px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    isolation: isolate; /* keeps Leaflet layers below other UI */
+}
+
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 14px 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.my-location-dot {
+    background: var(--primary);
+}
+
+.friend-location-dot {
+    background: var(--success);
+}
+
+.map-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.map-buttons button {
+    margin: 0;
+}
+
+/* =====================================
+   SHARED PLACES
+===================================== */
+
+.received-location-panel {
+    margin-top: 22px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+}
+
+#receivedLocationDetails {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+#receivedPlacesList {
+    margin: 10px 0;
+}
+
+.empty-received-places {
+    font-size: 14px;
+}
+
+.received-place-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 12px;
+    margin: 8px 0;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.received-place-item > div {
+    flex: 1;
+    min-width: 150px;
+}
+
+.received-place-item strong {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+    word-break: break-word;
+}
+
+.received-place-item.selected {
+    background: #eff6ff;
+    border-color: #93c5fd;
+}
+
+#receivedLocationActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+#receivedLocationActions button {
+    margin: 0;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+    #appSection {
+        padding: 14px;
+    }
+
+    #authSection {
+        margin: 18px 15px;
+        padding: 22px;
+    }
+
+    .connection-card,
+    #profileSetup {
+        padding: 17px;
+    }
+
+    .connection-item {
+        align-items: flex-start;
+    }
+
+    .connection-item button {
+        flex: 1 1 100%;
+        margin-right: 0;
+    }
+
+    #liveMap {
+        height: 350px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    #liveMap {
+        height: 300px;
+    }
+
+    #inviteCode {
+        font-size: 18px;
+        letter-spacing: 3px;
+    }
+
+    .connection-avatar {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+    .map-buttons button {
+        flex: 1 1 100%;
+    }
+}
+/* =====================================
+   FOUR-TAB BOTTOM NAVIGATION
+===================================== */
+
+#appSection {
+    padding-bottom: 105px;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin: 0;
+    padding: 6px 2px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    border-radius: 10px;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background: #eff6ff;
+    color: var(--primary);
+}
+
+.nav-btn.active {
+    background: #eff6ff;
+    color: var(--primary);
+}
+
+.nav-icon {
+    font-size: 23px;
+    line-height: 1.2;
+}
+
+.home-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.home-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 8px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.home-stat strong {
+    color: var(--primary);
+    font-size: 28px;
+}
+
+.home-stat span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 420px) {
+    .bottom-nav {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    .nav-btn {
+        font-size: 11px;
+    }
+
+    .nav-icon {
+        font-size: 21px;
+    }
+}

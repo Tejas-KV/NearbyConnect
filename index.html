@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NearbyConnect</title>
+
+    <!-- Leaflet Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>NearbyConnect</h1>
+    <p>Connect with people nearby</p>
+</header>
+
+<main class="dashboard">
+
+    <!-- AUTHENTICATION -->
+    <section id="authSection">
+        <h2>Create Account / Login</h2>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter password"
+            autocomplete="current-password"
+        >
+
+        <button id="signupBtn" type="button">Create Account</button>
+        <button id="loginBtn" type="button" class="secondary">Login</button>
+
+        <p id="authMessage" role="status"></p>
+    </section>
+
+    <!-- MAIN APP -->
+    <div id="appSection" hidden>
+
+        <!-- PROFILE SETUP -->
+        <section id="profileSetup" hidden>
+            <h2>Create Your Profile</h2>
+            <p>Choose a name to display to your connections.</p>
+
+            <input
+                type="text"
+                id="displayName"
+                placeholder="Enter your display name"
+                maxlength="30"
+            >
+
+            <button id="saveProfileBtn" type="button">Save Profile</button>
+
+            <p id="profileMessage" role="status"></p>
+        </section>
+
+        <!-- DASHBOARD -->
+        <div id="dashboardContent" hidden>
+
+            <!-- HOME TAB -->
+            <section id="homeTab" class="tab-panel">
+
+                <section class="connection-card">
+                    <h2>Welcome to NearbyConnect!</h2>
+                    <p id="profileName"></p>
+                    <p id="userEmail"></p>
+                </section>
+
+                <!-- CONNECTIONS -->
+                <section class="connection-card">
+
+                    <h2>My Connections</h2>
+
+                    <!-- CONNECTION STATISTICS -->
+                    <div class="home-stats">
+
+                        <div class="home-stat">
+                            <strong id="homeConnectionsTotal">0</strong>
+                            <span>Total Connections</span>
+                        </div>
+
+                        <div class="home-stat">
+                            <strong id="homeConnectionsSharing">0</strong>
+                            <span>Sharing Location</span>
+                        </div>
+
+                    </div>
+
+                    <!-- INVITATION CODE -->
+                    <h3>Your 6-Character Invitation Code</h3>
+
+                    <p id="inviteCode">Generating code...</p>
+
+                    <button id="shareInviteLinkBtn" type="button">
+                        Share Invitation Link
+                    </button>
+
+                    <!-- ADD CONNECTION -->
+                    <h3>Connect with Someone</h3>
+
+                    <input
+                        type="text"
+                        id="friendCode"
+                        placeholder="Enter 6-character invitation code"
+                        maxlength="6"
+                        autocomplete="off"
+                        autocapitalize="characters"
+                    >
+
+                    <button id="sendRequestBtn" type="button">
+                        Send Request
+                    </button>
+
+                    <p id="connectionMessage" role="status"></p>
+
+                    <!-- NOTIFICATIONS -->
+                    <div id="notificationBanner"
+                         class="notification-banner"
+                         hidden>
+                        <span id="notificationMessage"></span>
+                    </div>
+
+                    <!-- INCOMING REQUESTS -->
+                    <h3>Incoming Requests</h3>
+
+                    <div id="incomingRequests">
+                        No requests yet.
+                    </div>
+
+                    <!-- CONNECTED MEMBERS -->
+                    <h3>Connected Members</h3>
+
+                    <div class="connections-header">
+                        <button id="refreshConnectionsBtn" type="button">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <p id="connectionsLastUpdated">
+                        Last updated: Never
+                    </p>
+
+                    <div id="connectionsList">
+                        No connections yet.
+                    </div>
+
+                </section>
+
+                <!-- NEARBY MEMBERS -->
+                <section class="connection-card">
+                    <h2>Nearby Members</h2>
+
+                    <p id="peopleList">
+                        No real members connected yet.
+                    </p>
+
+                    <p class="privacy-note">
+                        Nearby discovery is not enabled yet.
+                    </p>
+                </section>
+
+            </section>
+
+            <!-- MAP TAB -->
+            <section id="mapTab" class="tab-panel" hidden>
+
+                <section class="connection-card">
+
+                    <h2>NearbyConnect Map</h2>
+
+                    <p id="mapPrivacyMessage">
+                        You can see connections who have chosen to share
+                        their live location.
+                    </p>
+
+                    <!-- MAP SEARCH -->
+                    <div class="map-search">
+
+                        <input
+                            type="text"
+                            id="mapSearchInput"
+                            placeholder="Search a place..."
+                        >
+
+                        <button id="mapSearchBtn" type="button">
+                            Search
+                        </button>
+
+                    </div>
+
+                    <!-- FRIENDS MAP STATISTICS -->
+                    <div id="friendsMapPanel" class="friends-map-panel">
+
+                        <h3>Friends on Map</h3>
+
+                        <div class="friends-map-stats">
+
+                            <div class="map-stat">
+                                <span class="map-stat-number"
+                                      id="mapFriendsTotal">0</span>
+                                <span class="map-stat-label">
+                                    Connections
+                                </span>
+                            </div>
+
+                            <div class="map-stat">
+                                <span class="map-stat-number"
+                                      id="mapFriendsSharing">0</span>
+                                <span class="map-stat-label">
+                                    Sharing
+                                </span>
+                            </div>
+
+                            <div class="map-stat">
+                                <span class="map-stat-number"
+                                      id="mapFriendsNotSharing">0</span>
+                                <span class="map-stat-label">
+                                    Not sharing
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <p id="friendsMapInfo">
+                            Location sharing is controlled by each connection.
+                        </p>
+
+                    </div>
+
+                    <!-- MAP -->
+                    <div id="liveMap"></div>
+
+                    <!-- MAP LEGEND -->
+                    <div id="mapLegend" class="map-legend">
+
+                        <div class="legend-item">
+                            <span class="legend-dot my-location-dot"></span>
+                            <span>My Location</span>
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-dot friend-location-dot"></span>
+                            <span>Shared Connection</span>
+                        </div>
+
+                    </div>
+
+                    <!-- MAP CONTROLS -->
+                    <div class="map-buttons">
+
+                        <button id="startMyLocationBtn" type="button">
+                            Show My Location
+                        </button>
+
+                        <button id="locateMeBtn" type="button">
+                            Locate Me
+                        </button>
+
+                        <button id="stopMyLocationBtn"
+                                type="button"
+                                class="danger">
+                            Stop Location
+                        </button>
+
+                    </div>
+
+                    <p id="mapStatus" role="status">
+                        Map is ready.
+                    </p>
+
+                    <!-- RECEIVED SHARED PLACES -->
+                    <div id="receivedLocationPanel"
+                         class="received-location-panel">
+
+                        <h3>Shared Places</h3>
+
+                        <p id="receivedLocationStatus">
+                            No shared place selected.
+                        </p>
+
+                        <div id="receivedLocationDetails">
+                            <strong>Place name:</strong>
+                            <span id="receivedPlaceName">None</span>
+                        </div>
+
+                        <div id="receivedPlacesList">
+                            <p class="empty-received-places">
+                                No shared places to display yet.
+                            </p>
+                        </div>
+
+                        <div id="receivedLocationActions">
+
+                            <button id="viewReceivedLocationBtn"
+                                    type="button"
+                                    disabled>
+                                View on Map
+                            </button>
+
+                            <button id="clearReceivedLocationBtn"
+                                    type="button"
+                                    class="secondary"
+                                    disabled>
+                                Clear Preview
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+            <!-- LOCATION SHARING TAB -->
+            <section id="sharingTab" class="tab-panel" hidden>
+
+                <section class="connection-card"
+                         id="locationSharingControls">
+
+                    <h2>Location Sharing</h2>
+
+                    <p>
+                        Choose when you want to share your live location
+                        with your connections.
+                    </p>
+
+                    <div class="sharing-info">
+                        <p>
+                            <strong>Privacy:</strong>
+                            Sharing is voluntary. You can stop sharing anytime.
+                        </p>
+                    </div>
+
+                    <!-- SHARING STATUS -->
+                    <div class="sharing-status-card">
+
+                        <span id="sharingStatusDot"
+                              class="status-dot"></span>
+
+                        <span id="sharingStatusText">
+                            Location sharing is off
+                        </span>
+
+                    </div>
+
+                    <!-- SHARING DURATION -->
+                    <label for="sharingDuration">
+                        Sharing duration:
+                    </label>
+
+                    <select id="sharingDuration">
+                    <option value="15">15 Minutes</option>
+                    <option value="30">30 Minutes</option>
+                    <option value="120">2 Hours</option>
+                    <option value="until-off">Until I turn it off</option>
+                    </select>
+
+                    <!-- START SHARING -->
+                    <button id="sharingToggleBtn" type="button">
+                        Start Location Sharing
+                    </button>
+
+                    <!-- STOP SHARING -->
+                    <button id="sharingStopBtn" type="button" hidden>
+                        Stop Sharing
+                    </button>
+
+                    <!-- COUNTDOWN -->
+                    <p id="sharingCountdown" hidden></p>
+
+                    <p id="sharingMessage" role="status">
+                        Your location is not being shared.
+                    </p>
+
+                </section>
+
+            </section>
+
+            <!-- ACCOUNT TAB -->
+            <section id="accountTab" class="tab-panel" hidden>
+
+                <section class="connection-card">
+
+                    <h2>My Account</h2>
+
+                    <p id="profileNameAccount"></p>
+                    <p id="userEmailAccount"></p>
+
+                    <button id="logoutBtn"
+                            type="button"
+                            class="secondary">
+                        Logout
+                    </button>
+
+                </section>
+
+            </section>
+
+            <!-- BOTTOM NAVIGATION -->
+            <nav id="bottomNav"
+                 class="bottom-nav"
+                 aria-label="Main navigation">
+
+                <button type="button"
+                        class="nav-btn active"
+                        data-tab="homeTab"
+                        aria-current="page">
+                    <span class="nav-icon">⌂</span>
+                    <span>Home</span>
+                </button>
+
+                <button type="button"
+                        class="nav-btn"
+                        data-tab="mapTab">
+                    <span class="nav-icon">⌖</span>
+                    <span>Map</span>
+                </button>
+
+                <button type="button"
+                        class="nav-btn"
+                        data-tab="sharingTab">
+                    <span class="nav-icon">◎</span>
+                    <span>Sharing</span>
+                </button>
+
+                <button type="button"
+                        class="nav-btn"
+                        data-tab="accountTab">
+                    <span class="nav-icon">♙</span>
+                    <span>Account</span>
+                </button>
+
+            </nav>
+
+        </div>
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <p>NearbyConnect &copy; 2026</p>
+    <p>Your location. Your choice.</p>
+</footer>
+
+<!-- LEAFLET MAP LIBRARY -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- MAIN JAVASCRIPT -->
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
